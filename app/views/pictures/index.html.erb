@@ -1,0 +1,22 @@
+<header class="navbar navbar-fixed-top navbar-inverse">
+    <div class="container">
+        <%= image_tag 'tomistagram_logo.png', class: 'logo' %>
+    </div>
+</header>
+<div class="pictures-container">
+    <% @pictures.each do |picture| %>
+        <div class="image-container">
+            <div class="image-box">
+                <%= image_tag picture.thumbnail, class: 'picture' %>
+            </div>
+            <div class="favorite-box">
+                <%= link_to picture_path(picture.id), class: 'favorite', method: :patch, remote: true do %>
+                    <button class="bubbly-button">
+                        <i class="fas fa-heart icon-size"></i>
+                    </button>
+                <% end %>
+            </div>
+        </div>
+    <% end %>
+</div>
+<%= render "shared/bubbly_button_script" %>
